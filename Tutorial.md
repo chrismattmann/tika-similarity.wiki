@@ -1,17 +1,14 @@
-OK, @channel here is a thread on getting Tika Similarity working with your project. Note this has been tested on Python 3.8.4 and Python 2.7.18 with PyEnv on the mac and also validated on Kubuntu Focus using the same Python versions. Read on :thread:
-:pray:
-1
+Here is a simple tutorial on getting [Tika Similarity](http://github.com/chrismattmann/tika-similarity/) working with your project. Note this has been tested on Python 3.8.4 and Python 2.7.18 with PyEnv on the mac and also validated on Kubuntu Focus using the same Python versions. 
 
 
+# Pre-requisites
+
+1. Assumption is that you are using the Pixstory dataset, which is 95k rows, along with 11 columns. Any CSV/TSV dataset converted to JSON using the [ETLLib](https://github.com/chrismattmann/etllib/wiki/Simple-ETLLib-Tutorial) process will do.
 
 
+# Steps
 
-50 replies
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678311248130149?thread_ts=1678311209.289409&cid=C04JM790KHS)
-First step, read this: you will want to split your 95k JSON dataset up into 100-file chunks. There are scripts there for Linux and Mac: https://stackoverflow.com/questions/29116212/split-a-folder-into-multiple-subfolders-in-terminal-bash-script
+1. First step, read this: you will want to split your 95k JSON dataset up into 100-file chunks. There are scripts there for Linux and Mac: [here](https://stackoverflow.com/questions/29116212/split-a-folder-into-multiple-subfolders-in-terminal-bash-script).
 
 
 Chris Mattmann
