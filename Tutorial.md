@@ -105,15 +105,7 @@ Serving HTTP on :: port 8082 (http://[::]:8082/) ...
 ```
 *(this fires up a server on port `8082`, so then visit `http://localhost:8082/levelCluster-d3.html` )*
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312789537719?thread_ts=1678311209.289409&cid=C04JM790KHS)
-image.png
- 
-image.png
-:eyes:
-1
-
+![image](https://github.com/chrismattmann/tika-similarity/assets/395887/017e2238-8deb-442e-9dd0-071b570990b6)
 
 
 Chris Mattmann
