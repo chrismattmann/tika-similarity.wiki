@@ -61,9 +61,8 @@ FOR `JACCARD SIMILARITY`, read on:
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json	jaccard.csv	splits
 ```
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312434086369?thread_ts=1678311209.289409&cid=C04JM790KHS)
+3. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../edit-cosine-cluster.py --inputCSV jaccard.csv --cluster 2
 [
   {
@@ -74,27 +73,22 @@ Chris Mattmann
 ]
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json	clusters.json	jaccard.csv	splits
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312469906399?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+4. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../generateLevelCluster.py
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json		clusters.json		jaccard.csv		levelCluster.json	splits
 (dsci550-py384) mattmann@MT-310349 data %
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312497330259?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+5. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % cp -R ../../etllib/html/* .
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json		circlepacking.html	cluster-d3.html		clusters.json		jaccard.csv		levelCluster-d3.html	levelCluster.json	splits
 (dsci550-py384) mattmann@MT-310349 data %
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312509281159?thread_ts=1678311209.289409&cid=C04JM790KHS)
-NOTE in the above replace ../../etllib with /path/to/etllib
+```
+*NOTE in the above replace `../../etllib` with `/path/to/etllib`*
 
 
 Chris Mattmann
