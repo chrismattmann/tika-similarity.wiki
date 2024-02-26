@@ -10,10 +10,9 @@ Here is a simple tutorial on getting [Tika Similarity](http://github.com/chrisma
 
 1. First step, read this: you will want to split your 95k JSON dataset up into 100-file chunks. There are scripts there for Linux and Mac: [here](https://stackoverflow.com/questions/29116212/split-a-folder-into-multiple-subfolders-in-terminal-bash-script).
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678311280008989?thread_ts=1678311209.289409&cid=C04JM790KHS)
 I went ahead and turned the Mac version into a script: here was the result
+
+```
 (dsci550-py384) mattmann@MT-310349 splits % ls
 dir_001		dir_008		dir_015		dir_022		dir_029		dir_036		dir_043		dir_050		dir_057		dir_064		dir_071		dir_078		dir_085		dir_092		dir_099
 dir_002		dir_009		dir_016		dir_023		dir_030		dir_037		dir_044		dir_051		dir_058		dir_065		dir_072		dir_079		dir_086		dir_093		dir_100
@@ -22,17 +21,11 @@ dir_004		dir_011		dir_018		dir_025		dir_032		dir_039		dir_046		dir_053		dir_060	
 dir_005		dir_012		dir_019		dir_026		dir_033		dir_040		dir_047		dir_054		dir_061		dir_068		dir_075		dir_082		dir_089		dir_096
 dir_006		dir_013		dir_020		dir_027		dir_034		dir_041		dir_048		dir_055		dir_062		dir_069		dir_076		dir_083		dir_090		dir_097
 dir_007		dir_014		dir_021		dir_028		dir_035		dir_042		dir_049		dir_056		dir_063		dir_070		dir_077		dir_084		dir_091		dir_098
+```
 
+2. With that done, you will need to `git clone http://github.com/chrismattmann/tika-similarity`. Even if you did this before grab the latest since I've made some updates that should fix any Py2/3 issues
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678311315652139?thread_ts=1678311209.289409&cid=C04JM790KHS)
-With that done, you will need to git clone http://github.com/chrismattmann/tika-similarity Even if you did this before grab the latest since I've made some updates that should fix any Py2/3 issues
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678311323808739?thread_ts=1678311209.289409&cid=C04JM790KHS)
-once you've checked out tika-similarity you will need to go into the folder and install 2 things. First, you should make sure you have tika-python==2.6..0 installed, and also the latest version of editdistance. Those are the only 2 pip dependencies you will need. (edited) 
-
+3. Once you've checked out tika-similarity you will need to go into the folder and install 2 things. First, you should make sure you have `tika-python==2.6.0` installed, and also the latest version of `editdistance`. Those are the only 2 pip dependencies you will need.
 
 Chris Mattmann
 :twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678311418336859?thread_ts=1678311209.289409&cid=C04JM790KHS)
