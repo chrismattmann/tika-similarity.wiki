@@ -90,30 +90,20 @@ circle.json		circlepacking.html	cluster-d3.html		clusters.json		jaccard.csv		lev
 ```
 *NOTE in the above replace `../../etllib` with `/path/to/etllib`*
 
+6. Now you are ready to display your clusters from the Jaccard pipeline. To do this you will use Python SimpleHTTP Server. If you are using Python2, you will use:
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312519427499?thread_ts=1678311209.289409&cid=C04JM790KHS)
-now you are ready to display your clusters from the Jaccard pipeline
+`python -mSimpleHTTPServer <port>`
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312569585689?thread_ts=1678311209.289409&cid=C04JM790KHS)
-to do this you will use Python SimpleHTTP Server. If you are using Python2, you will use:
-python -mSimpleHTTPServer <port>
 if you are using Python3 you will use:
-python -mhttp.server <port>
-So since I am assuming Python 3.8.4 for this guide, do this
 
+`python -mhttp.server <port>`
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312587690429?thread_ts=1678311209.289409&cid=C04JM790KHS)
+7. So since I am assuming Python 3.8.4 for this guide, do this<br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python -mhttp.server 8082
 Serving HTTP on :: port 8082 (http://[::]:8082/) ...
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312619015909?thread_ts=1678311209.289409&cid=C04JM790KHS)
-(this fires up a server on port 8082, so then visit http://localhost:8082/levelCluster-d3.html )
+```
+*(this fires up a server on port `8082`, so then visit `http://localhost:8082/levelCluster-d3.html` )*
 
 
 Chris Mattmann
