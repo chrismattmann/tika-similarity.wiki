@@ -27,34 +27,25 @@ dir_007		dir_014		dir_021		dir_028		dir_035		dir_042		dir_049		dir_056		dir_063	
 
 3. Once you've checked out tika-similarity you will need to go into the folder and install 2 things. First, you should make sure you have `tika-python==2.6.0` installed, and also the latest version of `editdistance`. Those are the only 2 pip dependencies you will need.
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678311418336859?thread_ts=1678311209.289409&cid=C04JM790KHS)
-So, the first step is to run through each of the pipelines for {jaccard, edit, and cosine} similarity. NOTE. YOU DONT NEED TO RUN THESE PIPELINES THROUGH ALL 95K FILES The key thing to take away is to grab some subset of the files, even 100 at a time, and run them through the pipeline, and then look at the visualizations and perform some analysis.
-:+1:
-1
+4. So, the first step is to run through each of the pipelines for `{jaccard, edit, and cosine}` similarity. *NOTE. YOU DONT NEED TO RUN THESE PIPELINES THROUGH ALL 95K FILES* The key thing to take away is to grab some subset of the files, even 100 at a time, and run them through the pipeline, and then look at the visualizations and perform some analysis.
 
+5. I'll illustrate the commands to do this, and then it will become a bit repetitive, so bear with me.
 
+## Jaccard Similarity
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678311435267969?thread_ts=1678311209.289409&cid=C04JM790KHS)
-I'll illustrate the commands to do this, and then it will become a bit repetitive, so bear with me.
+FOR `JACCARD SIMILARITY`, read on:
 
+### Steps
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312314864049?thread_ts=1678311209.289409&cid=C04JM790KHS)
-FOR JACCARD SIMILARITY, read on:
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312336656229?thread_ts=1678311209.289409&cid=C04JM790KHS)
+1. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../jaccard_similarity.py --inputDir splits/dir_001 --outCSV jaccard.csv
-Accepting all MIME Types.....
-(dsci550-py384) mattmann@MT-310349 data % ls
-jaccard.csv	splits
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312409326549?thread_ts=1678311209.289409&cid=C04JM790KHS)
+ Accepting all MIME Types..... 
+ (dsci550-py384) mattmann@MT-310349 data % ls 
+ jaccard.csv	splits
+```
+2.<br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../edit-cosine-circle-packing.py --inputCSV jaccard.csv --cluster 2
 [
   {
@@ -69,7 +60,7 @@ Chris Mattmann
 ]
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json	jaccard.csv	splits
-
+```
 
 Chris Mattmann
 :twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312434086369?thread_ts=1678311209.289409&cid=C04JM790KHS)
