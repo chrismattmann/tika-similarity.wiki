@@ -107,24 +107,18 @@ Serving HTTP on :: port 8082 (http://[::]:8082/) ...
 
 ![image](https://github.com/chrismattmann/tika-similarity/assets/395887/017e2238-8deb-442e-9dd0-071b570990b6)
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312834243819?thread_ts=1678311209.289409&cid=C04JM790KHS)
 Behold! OK, so now you've gone through ONE pipeline. You can use this as a template for the rest of the pipelines. What I did was try different 100 file subsets, using different pipelines (e.g., one with Jaccard, one with EDIT, and one with Cosine) and compare them. It's important to compare the same subsets, and so on
 
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312847743889?thread_ts=1678311209.289409&cid=C04JM790KHS)
+## Edit Distance Similarity
 OK, so how would we do the edit distance version of this? Here you go ....
 
+### Steps
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312903389709?thread_ts=1678311209.289409&cid=C04JM790KHS)
 The first step is to save these current JSONs and so forth, and the Jaccard CSV. So I create a folder to save the pipeline results
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678312924719939?thread_ts=1678311209.289409&cid=C04JM790KHS)
+1.<br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % mkdir jaccard
 (dsci550-py384) mattmann@MT-310349 data % mv *.json jaccard.csv jaccard
 (dsci550-py384) mattmann@MT-310349 data % ls                                   
@@ -132,24 +126,17 @@ circlepacking.html	cluster-d3.html		jaccard			levelCluster-d3.html	splits
 (dsci550-py384) mattmann@MT-310349 data % ls jaccard 
 circle.json		clusters.json		jaccard.csv		levelCluster.json
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678313039757399?thread_ts=1678311209.289409&cid=C04JM790KHS)
-OK here comes the pipeline. See if you spot the similarities
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678313042678979?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+2. OK here comes the pipeline. See if you spot the similarities<br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../edit-value-similarity.py --inputDir splits/dir_001 --outCSV edit.csv
 Accepting all MIME Types.....
 (dsci550-py384) mattmann@MT-310349 data % ls
 circlepacking.html	cluster-d3.html		edit.csv		jaccard			levelCluster-d3.html	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678313105337279?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+3. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../edit-cosine-circle-packing.py --inputCSV edit.csv --cluster 0
 
 ...lots of output ...
@@ -166,10 +153,9 @@ Chris Mattmann
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json		circlepacking.html	cluster-d3.html		edit.csv		jaccard			levelCluster-d3.html	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678313153409699?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+4. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../edit-cosine-cluster.py --inputCSV edit.csv --cluster 2
 
 ...lots of output...
@@ -177,33 +163,24 @@ Chris Mattmann
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json		circlepacking.html	cluster-d3.html		clusters.json		edit.csv		jaccard			levelCluster-d3.html	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678313182659469?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+5. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../generateLevelCluster.py 
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json		circlepacking.html	cluster-d3.html		clusters.json		edit.csv		jaccard			levelCluster-d3.html	levelCluster.json	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678313214133069?thread_ts=1678311209.289409&cid=C04JM790KHS)
-now view the clusters for EDIT distance!
+```
+6. Now view the clusters for EDIT distance!<br/>
+```
 python -mhttp.server 8082
 Serving HTTP on :: port 8082 (http://[::]:8082/) ...
+```
 
+```http://localhost:8082/levelCluster-d3.html```
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678313228123369?thread_ts=1678311209.289409&cid=C04JM790KHS)
-http://localhost:8082/levelCluster-d3.html
+![image](https://github.com/chrismattmann/tika-similarity/assets/395887/8387db25-138a-462c-b87b-ccc6cb19a788)
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678313396833399?thread_ts=1678311209.289409&cid=C04JM790KHS)
-image.png
- 
-image.png
 
 
 Ara Nazari
