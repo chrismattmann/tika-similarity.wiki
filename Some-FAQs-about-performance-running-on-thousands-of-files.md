@@ -4,7 +4,7 @@ Here are some tips to get around this.
 
 # Tips
 
-1. just divide the dataset up into smaller chunks. This would be the best bet, and process it that way.
+1. Just divide the dataset up into smaller chunks. This would be the best bet, and process it that way.
 
 2. What if I checked the file limit on my laptop and it shows unlimited for the hard value but the server still dies at ~2500 values. Do you have any suggestions? ***Divide your JSONs up into much smaller chunk directories. Try with 50-100 to start. Start there make it all the way to the full `genLevelCluster.py` Also you may want to introduce delays between tika calls in the similarity scripts (edit, cosine, and jaccard).***
 
