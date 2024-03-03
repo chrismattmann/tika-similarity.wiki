@@ -182,78 +182,41 @@ Serving HTTP on :: port 8082 (http://[::]:8082/) ...
 ![image](https://github.com/chrismattmann/tika-similarity/assets/395887/8387db25-138a-462c-b87b-ccc6cb19a788)
 
 
+## Cosine Similarity
 
-Ara Nazari
-  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678315044586299?thread_ts=1678311209.289409&cid=C04JM790KHS)
-Thank you for all of the help 
-[@Chris Mattmann](https://uscdatascience.slack.com/team/U1AMKPQQ1)
- . I'm wondering if we should focus on the mid term and do this after?
+OK, now I will show you for cosine similarity. Remember, the first thing to do is first SAVE your old JSONs for `editdistance`.
 
+### Steps
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678315045899009?thread_ts=1678311209.289409&cid=C04JM790KHS)
-OK, now I will show you for cosine similarity. Remember, the first thing to do is first SAVE your old JSONs for editdistance
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678315077327199?thread_ts=1678311209.289409&cid=C04JM790KHS)
-stand by, 
-[@Ara Nazari](https://uscdatascience.slack.com/team/U04JJFDSW9L)
- please let me finish then I'll comment on that. Thank you.
-:+1:
-1
-
-
-
-Ara Nazari
-  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678315288424169?thread_ts=1678311209.289409&cid=C04JM790KHS)
-Also 
-[@Chris Mattmann](https://uscdatascience.slack.com/team/U1AMKPQQ1)
- please let us know what the auto generated "similarity-scores.txt" does
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678315852074599?thread_ts=1678311209.289409&cid=C04JM790KHS)
-sure, I'll finish with that.
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678315865580849?thread_ts=1678311209.289409&cid=C04JM790KHS)
 OK, so for COSINE SIMILARITY .... here's how you do it.
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316144758269?thread_ts=1678311209.289409&cid=C04JM790KHS)
+1.<br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % ls
 circlepacking.html	cluster-d3.html		editdistance		jaccard			levelCluster-d3.html	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316508611659?thread_ts=1678311209.289409&cid=C04JM790KHS)
-(dsci550-py384) mattmann@MT-310349 data % python ../cosine_similarity.py --inputDir splits/dir_001 --outCSV cosine.csv
+```
+2. <br/>
+```
 Accepting all MIME Types.....
 (dsci550-py384) mattmann@MT-310349 data % ls
 circlepacking.html	cluster-d3.html		cosine.csv		editdistance		jaccard			levelCluster-d3.html	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316577388129?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+3. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../edit-cosine-circle-packing.py --inputCSV cosine.csv --cluster 2
 
 ...lots of output ...
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316591353009?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+4. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json		circlepacking.html	cluster-d3.html		cosine.csv		editdistance		jaccard			levelCluster-d3.html	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316640566559?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+5. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../edit-cosine-cluster.py --inputCSV cosine.csv --cluster 2
 
 ...lots of output...
@@ -261,60 +224,27 @@ Chris Mattmann
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json		circlepacking.html	cluster-d3.html		clusters.json		cosine.csv		editdistance		jaccard			levelCluster-d3.html	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316658859329?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+6. <br/>
+```
 (dsci550-py384) mattmann@MT-310349 data % python ../generateLevelCluster.py 
 (dsci550-py384) mattmann@MT-310349 data % ls
 circle.json		circlepacking.html	cluster-d3.html		clusters.json		cosine.csv		editdistance		jaccard			levelCluster-d3.html	levelCluster.json	splits
 (dsci550-py384) mattmann@MT-310349 data % 
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316668623579?thread_ts=1678311209.289409&cid=C04JM790KHS)
-OK now you are ready to visualize your cosine similarity clusters!
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316686496849?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
+7. OK now you are ready to visualize your cosine similarity clusters! <br/>
+```
 python -mhttp.server 8082
 Serving HTTP on :: port 8082 (http://[::]:8082/) ...
+```
+![image](https://github.com/chrismattmann/tika-similarity/assets/395887/fd531413-8f5e-4e1f-a757-0f5750e78a9f)
 
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316849658419?thread_ts=1678311209.289409&cid=C04JM790KHS)
-image.png
- 
-image.png
-
-
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316885242439?thread_ts=1678311209.289409&cid=C04JM790KHS)
 OK, now save your cosine pipeline by copying the cosine.csv and *.json files into the cosine directory and you are done with all 3 pipelines. You can now rotate, and use different subsets of the original 95k and see how the results change.
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678316927557879?thread_ts=1678311209.289409&cid=C04JM790KHS)
+```
 (dsci550-py384) mattmann@MT-310349 data % mkdir cosine
 (dsci550-py384) mattmann@MT-310349 data % mv *.json cosine.csv cosine
 (dsci550-py384) mattmann@MT-310349 data % ls
 circlepacking.html	cluster-d3.html		cosine			editdistance		jaccard			levelCluster-d3.html	splits
-
-
-Ara Nazari
-  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678520287214279?thread_ts=1678311209.289409&cid=C04JM790KHS)
-[@Chris Mattmann](https://uscdatascience.slack.com/team/U1AMKPQQ1)
- Some of my cosine similarity csv output files have 9500 lines, some of a lot less. Shouldn't they all have 10,000 lines if the split directories have 100 files?
-
-
-Ara Nazari
-  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678520401629349?thread_ts=1678311209.289409&cid=C04JM790KHS)
-Actually they should have 9900 lines (100x99) which some of mine have
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1678551894016249?thread_ts=1678311209.289409&cid=C04JM790KHS)
-correct, this is the pairwise distance measurement. This has to do with the way the distance measurement computes the similarity. You should be prepared to discuss this in your report. THanks.
+```
